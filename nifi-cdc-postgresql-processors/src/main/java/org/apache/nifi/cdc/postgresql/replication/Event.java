@@ -1,0 +1,61 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.apache.nifi.cdc.postgresql.replication;
+
+import java.util.List;
+
+
+/**
+ * Events represent the data and metadata returned by pgEasyReplication, regardless of whether it is a Stream (data changes) or a Snapshot.
+ */
+public class Event {
+
+    private final List<String> data;
+    private final Long lastLSN;
+    private final boolean isSimpleEvent;
+    private final boolean hasBeginCommit;
+    private final boolean isSnapshot;
+
+    public Event(List<String> data, Long lsn, boolean isSimple, boolean hasBeginCommit, boolean isSnap) {
+        this.data = data;
+        this.lastLSN = lsn;
+        this.isSimpleEvent = isSimple;
+        this.hasBeginCommit = hasBeginCommit;
+        this.isSnapshot = isSnap;
+    }
+
+    public List<String> getData() {
+        return data;
+    }
+
+    public Long getLastLSN() {
+        return lastLSN;
+    }
+
+    public boolean isSimpleEvent() {
+        return isSimpleEvent;
+    }
+
+    public boolean hasBeginCommit() {
+        return hasBeginCommit;
+    }
+
+    public boolean isSnapshot() {
+        return isSnapshot;
+    }
+}
